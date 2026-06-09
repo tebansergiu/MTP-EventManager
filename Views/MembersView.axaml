@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:SportsClubManager.ViewModels"
+             x:Class="SportsClubManager.Views.MembersView">
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto">
+        <TextBlock Grid.Row="0" Text="Membri si abonati" FontSize="20" FontWeight="Bold" Margin="0,0,0,10" />
+
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding Users}"
+                  SelectedItem="{Binding SelectedUser}"
+                  IsReadOnly="True"
+                  GridLinesVisibility="Horizontal">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Utilizator" Binding="{Binding Username}" Width="*" />
+                <DataGridTextColumn Header="Nume complet" Binding="{Binding FullName}" Width="*" />
+                <DataGridTextColumn Header="Rol" Binding="{Binding Role}" Width="120" />
+                <DataGridTextColumn Header="Puncte" Binding="{Binding Points}" Width="90" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Adauga utilizator nou -->
+        <Border Grid.Row="2" Background="#22000000" CornerRadius="6" Padding="12" Margin="0,12,0,0">
+            <StackPanel Spacing="8">
+                <TextBlock Text="Adauga utilizator / abonat" FontWeight="SemiBold" />
+                <Grid ColumnDefinitions="*,*,*,140">
+                    <TextBox Grid.Column="0" Text="{Binding NewUsername}" Watermark="Utilizator" Margin="0,0,8,0" />
+                    <TextBox Grid.Column="1" Text="{Binding NewPassword}" PasswordChar="•" Watermark="Parola" Margin="0,0,8,0" />
+                    <TextBox Grid.Column="2" Text="{Binding NewFullName}" Watermark="Nume complet" Margin="0,0,8,0" />
+                    <ComboBox Grid.Column="3" ItemsSource="{Binding Roles}" SelectedItem="{Binding NewRole}"
+                              HorizontalAlignment="Stretch" />
+                </Grid>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Content="Adauga utilizator" Command="{Binding AddUserCommand}" />
+                    <Button Content="Sterge selectat" Command="{Binding DeleteUserCommand}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Grid.Row="3" Text="{Binding Status}" Opacity="0.8" Margin="0,8,0,0" />
+    </Grid>
+</UserControl>

@@ -1,0 +1,71 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:SportsClubManager.ViewModels"
+             x:Class="SportsClubManager.Views.ShopView">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+        <TextBlock Grid.Row="0" Text="Magazin" FontSize="20" FontWeight="Bold" Margin="0,0,0,10" />
+
+        <!-- Banner loialitate -->
+        <Border Grid.Row="1" Background="#2A2D34" CornerRadius="6" Padding="12" Margin="0,0,0,12">
+            <StackPanel Orientation="Horizontal" Spacing="24">
+                <StackPanel>
+                    <TextBlock Text="Puncte" Opacity="0.7" />
+                    <TextBlock Text="{Binding Points}" FontSize="18" FontWeight="Bold" />
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="Nivel" Opacity="0.7" />
+                    <TextBlock Text="{Binding Tier}" FontSize="16" FontWeight="Bold" />
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="Reducere aplicata" Opacity="0.7" />
+                    <TextBlock Text="{Binding Discount, StringFormat='{}{0}%'}" FontSize="18" FontWeight="Bold" Foreground="#98C379" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,*">
+            <!-- Evenimente urmatoare -->
+            <DockPanel Grid.Column="0" Margin="0,0,8,0">
+                <TextBlock DockPanel.Dock="Top" Text="Evenimente urmatoare" FontWeight="SemiBold" Margin="0,0,0,6" />
+                <ListBox ItemsSource="{Binding UpcomingEvents}" SelectedItem="{Binding SelectedEvent}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Spacing="2" Margin="0,4">
+                                <TextBlock Text="{Binding Name}" FontWeight="Bold" />
+                                <TextBlock Opacity="0.8"
+                                           Text="{Binding Date, StringFormat='{}{0:dd.MM.yyyy HH:mm}'}" />
+                                <TextBlock Text="{Binding TicketPrice, StringFormat='Pret bilet: {0} lei'}" />
+                                <TextBlock Text="{Binding TicketsAvailable, StringFormat='Disponibile: {0}'}" Opacity="0.8" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+
+            <!-- Abonamente -->
+            <DockPanel Grid.Column="1" Margin="8,0,0,0">
+                <TextBlock DockPanel.Dock="Top" Text="Abonamente" FontWeight="SemiBold" Margin="0,0,0,6" />
+                <ListBox ItemsSource="{Binding Plans}" SelectedItem="{Binding SelectedPlan}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Spacing="2" Margin="0,4">
+                                <TextBlock Text="{Binding Name}" FontWeight="Bold" />
+                                <TextBlock Text="{Binding Description}" Opacity="0.8" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding Price, StringFormat='Pret: {0} lei'}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Grid>
+
+        <StackPanel Grid.Row="3" Spacing="8" Margin="0,12,0,0">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="Cumpara bilet" Command="{Binding BuyTicketCommand}" />
+                <Button Content="Cumpara abonament" Command="{Binding BuySubscriptionCommand}" />
+            </StackPanel>
+            <TextBlock Text="{Binding Status}" Opacity="0.9" Foreground="#98C379" TextWrapping="Wrap" />
+        </StackPanel>
+    </Grid>
+</UserControl>

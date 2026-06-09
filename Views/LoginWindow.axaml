@@ -1,0 +1,44 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:SportsClubManager.ViewModels"
+        x:Class="SportsClubManager.Views.LoginWindow"
+        Width="380" Height="420"
+        WindowStartupLocation="CenterScreen"
+        CanResize="False"
+        Title="Sports Club Manager - Autentificare">
+
+    <Border Padding="32" VerticalAlignment="Center">
+        <StackPanel Spacing="14">
+            <TextBlock Text="Sports Club Manager"
+                       FontSize="22" FontWeight="Bold"
+                       HorizontalAlignment="Center" />
+            <TextBlock Text="Autentificare"
+                       Opacity="0.7" HorizontalAlignment="Center" Margin="0,0,0,8" />
+
+            <TextBlock Text="Utilizator" />
+            <TextBox Text="{Binding Username}" Watermark="ex: admin" />
+
+            <TextBlock Text="Parola" />
+            <TextBox Text="{Binding Password}" PasswordChar="•" Watermark="parola" />
+
+            <Button Content="Intra in cont"
+                    Command="{Binding LoginCommand}"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Margin="0,8,0,0" />
+
+            <TextBlock Text="{Binding Error}"
+                       Foreground="#E06C75" TextWrapping="Wrap"
+                       IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+            <Border Background="#22000000" CornerRadius="6" Padding="10" Margin="0,12,0,0">
+                <StackPanel Spacing="2">
+                    <TextBlock Text="Conturi demo:" FontWeight="SemiBold" />
+                    <TextBlock Text="admin / admin123" Opacity="0.8" />
+                    <TextBlock Text="membru / membru123" Opacity="0.8" />
+                    <TextBlock Text="abonat / abonat123" Opacity="0.8" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Border>
+</Window>

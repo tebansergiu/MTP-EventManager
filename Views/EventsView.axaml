@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:SportsClubManager.ViewModels"
+             x:Class="SportsClubManager.Views.EventsView">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto">
+
+        <TextBlock Grid.Row="0" Text="Evenimente" FontSize="20" FontWeight="Bold" Margin="0,0,0,10" />
+
+        <!-- Cautare + sortare + import/export -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,180,Auto,Auto" Margin="0,0,0,10">
+            <TextBox Grid.Column="0" Text="{Binding SearchText}"
+                     Watermark="Cauta dupa nume, sport sau locatie..." Margin="0,0,8,0" />
+            <ComboBox Grid.Column="1" ItemsSource="{Binding SortOptions}"
+                      SelectedItem="{Binding SelectedSort}" HorizontalAlignment="Stretch" />
+            <Button Grid.Column="2" Content="Export..." Click="OnExport" Margin="8,0,0,0" />
+            <Button Grid.Column="3" Content="Import..." Click="OnImport" Margin="8,0,0,0"
+                    IsVisible="{Binding CanModify}" />
+        </Grid>
+
+        <!-- Tabelul de evenimente -->
+        <DataGrid Grid.Row="2"
+                  ItemsSource="{Binding Events}"
+                  SelectedItem="{Binding SelectedEvent}"
+                  IsReadOnly="True"
+                  GridLinesVisibility="Horizontal"
+                  CanUserSortColumns="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Nume" Binding="{Binding Name}" Width="*" />
+                <DataGridTextColumn Header="Sport" Binding="{Binding Sport}" Width="100" />
+                <DataGridTextColumn Header="Locatie" Binding="{Binding Location}" Width="140" />
+                <DataGridTextColumn Header="Data" Binding="{Binding Date, StringFormat='{}{0:dd.MM.yyyy HH:mm}'}" Width="130" />
+                <DataGridTextColumn Header="Pret" Binding="{Binding TicketPrice, StringFormat='{}{0} lei'}" Width="80" />
+                <DataGridTextColumn Header="Disp." Binding="{Binding TicketsAvailable}" Width="70" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Formular adaugare / editare (doar admin) -->
+        <Border Grid.Row="3" IsVisible="{Binding CanModify}"
+                Background="#22000000" CornerRadius="6" Padding="12" Margin="0,12,0,0">
+            <StackPanel Spacing="8">
+                <TextBlock Text="Adauga / editeaza eveniment" FontWeight="SemiBold" />
+                <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" >
+                    <TextBox Grid.Row="0" Grid.Column="0" Text="{Binding FormName}" Watermark="Nume" Margin="0,0,8,8" />
+                    <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding FormSport}" Watermark="Sport" Margin="0,0,8,8" />
+                    <TextBox Grid.Row="0" Grid.Column="2" Text="{Binding FormLocation}" Watermark="Locatie" Margin="0,0,0,8" />
+                    <DatePicker Grid.Row="1" Grid.Column="0" SelectedDate="{Binding FormDate}" Margin="0,0,8,0" />
+                    <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding FormPrice}" Watermark="Pret (lei)" Margin="0,0,8,0" />
+                    <TextBox Grid.Row="1" Grid.Column="2" Text="{Binding FormCapacity}" Watermark="Capacitate" />
+                </Grid>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Content="Adauga" Command="{Binding AddCommand}" />
+                    <Button Content="Salveaza modificari" Command="{Binding UpdateCommand}" />
+                    <Button Content="Sterge selectat" Command="{Binding DeleteCommand}" />
+                    <Button Content="Curata" Command="{Binding ClearFormCommand}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Grid.Row="4" Text="{Binding Status}" Opacity="0.8" Margin="0,8,0,0" />
+    </Grid>
+</UserControl>

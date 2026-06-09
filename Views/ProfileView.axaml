@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:SportsClubManager.ViewModels"
+             x:Class="SportsClubManager.Views.ProfileView">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+        <TextBlock Grid.Row="0" Text="Profilul meu" FontSize="20" FontWeight="Bold" Margin="0,0,0,10" />
+
+        <Border Grid.Row="1" Background="#2A2D34" CornerRadius="6" Padding="16" Margin="0,0,0,8">
+            <StackPanel Orientation="Horizontal" Spacing="32">
+                <StackPanel>
+                    <TextBlock Text="Puncte acumulate" Opacity="0.7" />
+                    <TextBlock Text="{Binding Points}" FontSize="26" FontWeight="Bold" />
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="Nivel curent" Opacity="0.7" />
+                    <TextBlock Text="{Binding Tier}" FontSize="18" FontWeight="Bold" />
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="Reducere" Opacity="0.7" />
+                    <TextBlock Text="{Binding Discount, StringFormat='{}{0}%'}" FontSize="26" FontWeight="Bold" Foreground="#98C379" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Grid.Row="2"
+                   Text="{Binding PointsToNext, StringFormat='Iti mai trebuie {0} puncte pana la urmatorul nivel.'}"
+                   Opacity="0.8" Margin="0,0,0,12" />
+
+        <DockPanel Grid.Row="3">
+            <TextBlock DockPanel.Dock="Top" Text="Istoric cumparari" FontWeight="SemiBold" Margin="0,0,0,6" />
+            <DataGrid ItemsSource="{Binding History}" IsReadOnly="True" GridLinesVisibility="Horizontal">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Data" Binding="{Binding PurchasedAt, StringFormat='{}{0:dd.MM.yyyy}'}" Width="110" />
+                    <DataGridTextColumn Header="Tip" Binding="{Binding Type}" Width="110" />
+                    <DataGridTextColumn Header="Pret de baza" Binding="{Binding BasePrice, StringFormat='{}{0} lei'}" Width="110" />
+                    <DataGridTextColumn Header="Reducere" Binding="{Binding DiscountPercent, StringFormat='{}{0}%'}" Width="90" />
+                    <DataGridTextColumn Header="Pret platit" Binding="{Binding FinalPrice, StringFormat='{}{0} lei'}" Width="110" />
+                    <DataGridTextColumn Header="Puncte" Binding="{Binding PointsEarned}" Width="80" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+    </Grid>
+</UserControl>
